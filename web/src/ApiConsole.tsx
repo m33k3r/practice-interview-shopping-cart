@@ -9,9 +9,7 @@ export function ApiConsole({ endpoint }: { endpoint: string }) {
   return (
     <details className="console">
       <summary>API console</summary>
-      <p>
-        Requests use the local database. Reload the page to see saved changes.
-      </p>
+      <p>Send a local request and inspect its response.</p>
       <form
         onSubmit={async (event) => {
           event.preventDefault();

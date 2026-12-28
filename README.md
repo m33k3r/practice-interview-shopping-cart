@@ -1,6 +1,6 @@
 # Field Supply · Your cart
 
-Adjust quantities before placing your order. This is a local, single-user interview sandbox with fictional data.
+Review products and quantities in a sample cart. This is a local, single-user interview sandbox with fictional data.
 
 ## Run locally
 
@@ -13,9 +13,8 @@ once both servers are ready. Use Ctrl+C to stop. Run one app at a time.
 
 The prebuilt client in `web/` uses relative JSON requests under `/api/`.
 Open **API console** below the list to try `GET /api/lines` or send
-another local request with an optional JSON body. Changes persist in the
-development database. Reload the page to refresh the list.
-See `ruby bin/rails routes` for the current interface and `db/seeds.rb`
+another local request with an optional JSON body. The initial feed is read-only.
+See `ruby bin/rails routes` for the current interface and `db/sample.json`
 for sample data. You can also send requests directly to port 3000.
 
 ## Verify
@@ -30,8 +29,4 @@ npm --prefix web run build
 ```
 
 For an independent run, use a fresh clone and a new local branch.
-The full baseline is tagged `starter-v2`. Keep prior attempts in their
-own directories so their databases and changes stay intact.
-
-For a read-only Rails prototype with a sample JSON feed, use a separate
-clone of the `minimal-v2` tag.
+This baseline is tagged `minimal-v2`.

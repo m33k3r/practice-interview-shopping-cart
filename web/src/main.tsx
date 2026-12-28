@@ -25,25 +25,13 @@ function App() {
   useEffect(() => {
     void refresh();
   }, []);
-  async function save(id: number, data?: object) {
-    setBusy(true);
-    setError("");
-    try {
-      await request(endpoint + "/" + id + "/adjust", "PATCH", data);
-      await refresh();
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <main>
       <header>
         <small>Field Supply</small>
         <h1>Your cart</h1>
-        <p>Adjust quantities before placing your order.</p>
+        <p>Review products and quantities in a sample cart.</p>
       </header>
       <strong>Subtotal · {domain.money(domain.subtotal(items))}</strong>
       {error && <p role="alert">{error}</p>}
@@ -55,21 +43,7 @@ function App() {
             <strong>{item.product}</strong>
             <p>{domain.money(item.price_cents)} each</p>
           </div>
-          <button
-            aria-label={"Remove one " + item.product}
-            disabled={busy || item.quantity <= 1}
-            onClick={() => save(item.id, { quantity: item.quantity - 1 })}
-          >
-            −
-          </button>
-          {item.quantity}
-          <button
-            aria-label={"Add one " + item.product}
-            disabled={busy || item.quantity >= 20}
-            onClick={() => save(item.id, { quantity: item.quantity + 1 })}
-          >
-            +
-          </button>
+          <span>Quantity · {item.quantity}</span>
         </article>
       ))}
       <ApiConsole endpoint={endpoint} />
