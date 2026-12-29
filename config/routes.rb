@@ -1,8 +1,3 @@
 Rails.application.routes.draw do
-  scope :api do
-    resources :lines, only: [:index] do
-      patch :adjust, on: :member
-    end
-
-  end
+  get "/api/health", to: "health#show"
 end
