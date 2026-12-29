@@ -1,0 +1,5 @@
+[
+  {"id": 1, "product": "Canvas tote", "price_cents": 2400, "quantity": 1},
+  {"id": 2, "product": "Enamel pin", "price_cents": 650, "quantity": 2},
+  {"id": 3, "product": "Camp mug", "price_cents": 1800, "quantity": 1}
+]
